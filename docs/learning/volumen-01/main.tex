@@ -1,0 +1,264 @@
+\documentclass[12pt]{article}
+\usepackage{nikucode}
+
+\begin{document}
+
+\thispagestyle{empty}
+\vspace*{18mm}
+{\sffamily nikucode / cuadernos de aprendizaje / MiniNeutron}\par
+\vspace{12mm}
+\begin{caja}{lav}{instrumentación científica}
+{\Huge\bfseries del fenómeno físico al dato}\par\bigskip
+{\Large Volumen I --- Fundamentos}\par\medskip
+Una invitación a descubrir cómo conocemos aquello que no podemos observar directamente.
+\end{caja}
+\vspace{9mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[lav] (0,1) circle (.13);\draw[->,thick] (.2,1)--(2,1);\filldraw[fill=sky] (2,.3) rectangle (3.3,1.7);\draw[thick] (3.3,1)--(4,1) .. controls (4.4,1) and (4.5,2.3) .. (5,2.3) .. controls (5.4,2.3) and (5.5,1) .. (6,1)--(6.7,1);\draw[->] (6.8,1)--(7.7,1);\foreach \x/\h in {8/.3,8.4/.8,8.8/1.4,9.2/.9,9.6/.4}{\fill[ink!65!lav] (\x,.3) rectangle +(0.28,\h);}\node at (0,-.1){partícula};\node at (2.65,-.1){detector};\node at (5,-.1){señal};\node at (8.8,-.1){datos};
+\end{tikzpicture}
+\end{center}
+\vfill
+\kaohappy\quad aprender antes que memorizar\par
+Alex Díaz / diciembre de 2026\par
+Edición 0.4 
+
+\clearpage
+\section*{holii :3}
+Este cuaderno nace de una pregunta que me genera mucha curiosidad: ¿cómo llegamos a conocer fenómenos que no podemos observar directamente? MiniNeutron me ha servido para explorar esa pregunta desde la simulación, la física y la adquisición de datos.
+
+Me gustaría compartir este recorrido desde el lugar de un estudiante que sigue aprendiendo. No hace falta conocer todas las respuestas para comenzar, ni renunciar al arte, la sensibilidad o nuestra identidad para formar parte de las ciencias. Podemos cuestionar las formas rígidas de aprender y, a la vez, exigir evidencia a nuestras propias afirmaciones.
+\begin{caja}{rose}{Una invitación a cuestionarnos}
+No confundamos autoridad con evidencia. Preguntar por los supuestos de un modelo, por sus límites y por aquello que deja fuera también es hacer ciencia. La creatividad nos ayuda a formular preguntas; las pruebas nos ayudan a evaluar las respuestas.
+\end{caja}
+\textbf{Cómo usar este volumen.} Lee las secciones 1--10 en orden para una primera aproximación (unos 60--90 minutos, sin laboratorios). Puedes volver a las definiciones, saltar los recuadros de profundización y resolver los ejercicios después. No necesitas instalar Geant4 ni disponer de hardware. El laboratorio HTML reúne cuatro etapas y funciona sin conexión; también puedes resolver sus ejemplos a mano.
+{\setcounter{tocdepth}{1}\setstretch{1.05}\setlength{\parskip}{0pt}\tableofcontents}
+\capitulo{Observar, medir y comprender}
+Imagina una caja cerrada: puedes escuchar un sonido, medir su masa o notar que se calienta sin ver su interior. Estas observaciones no revelan necesariamente una única explicación. Necesitamos hipótesis y mediciones que permitan distinguirlas.
+\begin{caja}{lav}{Idea central}
+Una magnitud es una propiedad que puede expresarse cuantitativamente. Medir consiste en obtener experimentalmente valores atribuibles a esa magnitud. Un dato es una representación registrada; interpretar datos requiere contexto.
+\end{caja}
+\subsection{De una pregunta a una medición}
+Una \textbf{hipótesis} es una explicación provisional que podemos contrastar. Un instrumento es una herramienta que permite observar una magnitud: una balanza mide masa y un termómetro mide temperatura. Un detector identifica efectos de una interacción. Una señal es una variación que podemos observar; un dato es su representación registrada.
+
+La \textbf{incertidumbre} caracteriza la dispersión de valores que razonablemente podemos atribuir a la magnitud medida. No es lo mismo que equivocarse. La resolución indica la menor variación que un instrumento puede distinguir según su funcionamiento; la exactitud expresa cercanía al valor verdadero, que no conocemos perfectamente.
+Si un instrumento indica 1,50 V, el número es 1,50, la unidad es el volt y la magnitud es la diferencia de potencial. La resolución de la pantalla no garantiza la exactitud. Una medición requiere conocer sus condiciones y su incertidumbre.
+\begin{caja}{sky}{Unidades que encontraremos}
+Tiempo: s; longitud: m; energía: J; carga: C; corriente: A; voltaje: V; frecuencia: Hz (ciclos por segundo). Los prefijos k, M y G multiplican por $10^3,10^6,10^9$; m, $\mu$, n y p por $10^{-3},10^{-6},10^{-9},10^{-12}$ respectivamente [1].
+\end{caja}
+\textbf{Ejemplo paso a paso.} Para convertir 250 ns a segundos, reemplazamos nano por $10^{-9}$: $250\times10^{-9}=2,5\times10^{-7}$ s.
+\begin{caja}{teal}{Interconectar: escuchar lo invisible}
+En música reconocemos instrumentos mediante su timbre sin verlos. Un detector también nos permite inferir propiedades a partir de efectos observables. La analogía no garantiza que cada señal tenga un origen único.
+\end{caja}
+\capitulo{Materia, partículas y energía}
+La materia ordinaria contiene átomos, con electrones alrededor de un núcleo. El núcleo contiene protones y, salvo excepciones como el hidrógeno ordinario, neutrones. Los electrones tienen carga negativa, los protones positiva y los neutrones carga neta nula. Protones y neutrones son compuestos; el electrón es elemental según el Modelo Estándar.
+\begin{center}
+\begin{tikzpicture}
+\fill[sky] (0,0) circle (1.35);\draw[dashed] (0,0) circle (1.35);\foreach \x/\y/\s in {-.23/0/+, .23/0/0,0/.38/+,0/-.38/0}{\filldraw[fill=lav] (\x,\y) circle (.24);\node at (\x,\y){\s};}\node at (2.8,.5){núcleo: protones y neutrones};\draw[->] (1.9,.25)--(.4,.15);\node at (2.8,-.9){región electrónica};\draw[->] (1.8,-.7)--(1,-.7);
+\end{tikzpicture}
+\end{center}
+Esquema no a escala: la región azul representa la distribución electrónica, no órbitas clásicas.
+
+\subsection{Leer la materia sin imaginar órbitas planetarias}
+Un átomo es una estructura de materia con un núcleo y electrones. La carga eléctrica es una propiedad que participa en las interacciones electromagnéticas; puede ser positiva, negativa o netamente nula. Un átomo neutro tiene igual número de protones y electrones. Los neutrones no aportan carga neta, pero sí masa y participan en interacciones nucleares.
+
+El número de protones identifica el elemento. Los isótopos de un elemento tienen igual número de protones y diferente número de neutrones. Por ejemplo, el hidrógeno ordinario tiene un protón y ningún neutrón.
+\subsection{¿Qué significa que algo tenga energía?}
+La energía es una magnitud que permite describir transformaciones y transferencias. La energía cinética está asociada al movimiento; no es una sustancia que se acumule dentro de una partícula. La radiación es energía que se propaga mediante partículas u ondas. Un neutrón en movimiento es un ejemplo de radiación de partículas.
+La energía cinética describe el movimiento. En el régimen no relativista, $E_k=mv^2/2$, donde $m$ es masa y $v$ rapidez. En física de partículas usamos el electrón-volt: $1\,\mathrm{eV}=1,602176634\times10^{-19}\,\mathrm{J}$ [1].
+\begin{caja}{sky}{Paso a paso: la fuente de MiniNeutron}
+$2\,\mathrm{MeV}=2\times10^6\,\mathrm{eV}$.
+Multiplicamos por los joules de cada eV:
+\[E=2\times10^6\times1,602176634\times10^{-19}\approx3,204\times10^{-13}\,\mathrm{J}.\]
+No confundas eV (energía) con V (diferencia de potencial).
+\end{caja}
+\capitulo{Interacciones y moderación}
+Un neutrón puede interactuar con núcleos aunque no tenga carga eléctrica neta. En una dispersión elástica se conserva la energía cinética total del sistema ideal y el momento total, pero el neutrón puede transferir energía al núcleo. En una captura, el neutrón es absorbido y pueden producirse otras partículas o radiación.
+
+\subsection{¿Qué estamos intentando hacer?}
+Moderar significa reducir la energía cinética de una población de neutrones mediante interacciones con un material. No significa detener necesariamente todos los neutrones. Algunos pueden escapar y otros ser absorbidos.
+
+En una colisión elástica, el momento lineal (masa por velocidad en mecánica clásica) y la energía cinética total se conservan en el sistema aislado. Que se conserve la energía total no implica que cada partícula conserve su propia energía.
+El polietileno contiene hidrógeno y carbono. La masa del núcleo de hidrógeno es cercana a la del neutrón, por lo que puede recibir una gran fracción de su energía en una colisión.
+\begin{caja}{sky}{Modelo clásico: colisión frontal}
+Para un núcleo inicialmente en reposo de masa $M$ y un neutrón de masa $m$, definimos $A=M/m$. De conservación de momento y energía se obtiene la fracción máxima transferida:
+\[F=\frac{4A}{(1+A)^2}.\]
+Para leer esta expresión, primero dividimos las masas para obtener $A$, un número sin unidad. Luego calculamos $1+A$, elevamos al cuadrado y dividimos $4A$ por ese resultado. Finalmente multiplicamos por la energía inicial si queremos obtener la energía máxima transferida.
+
+Ejemplo: para carbono, $A\approx12$; el denominador es $(1+12)^2=169$, el numerador es $4\cdot12=48$ y el cociente es aproximadamente 0,284. Con 2 MeV iniciales, la transferencia máxima es $2\cdot0,284\approx0,568$ MeV.
+Con $A=1$, $F=1$; con $A=12$, $F=48/169\approx0,284$. No es una transferencia media ni una predicción de todas las colisiones.
+\end{caja}
+\begin{caja}{peach}{Aplicar: una interacción registrada}
+La bitácora de MiniNeutron registra un neutrón que pasa de 2,000 a 1,53447 MeV mediante \texttt{hadElastic}. La disminución es $0,46553$ MeV, un 23,28\% de la energía inicial [5].
+\end{caja}
+\begin{caja}{sun}{Ojo! \kaojo}
+La pérdida de energía cinética de una partícula seguida no es necesariamente la energía depositada localmente: las secundarias pueden transportar energía. Geant4 distingue explícitamente ambas magnitudes [3].
+\end{caja}
+\capitulo{Detectores: de una interacción a una señal}
+Un detector aprovecha una interacción para obtener una señal observable. En un centelleador, parte de la energía depositada puede producir fotones de luz; un fotodetector convierte parte de esa luz en señal eléctrica [2]. Un neutrón puede detectarse indirectamente mediante partículas cargadas de retroceso o productos de captura.
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm]
+\foreach \y/\t in {0/Interacción,-1/Energía depositada,-2/Luz de centelleo,-3/Fotodetector,-4/Señal eléctrica}{\node[draw=ink!50,fill=mint,rounded corners,minimum width=7cm,minimum height=.65cm] at (0,\y){\t};}\foreach \y in {0,-1,-2,-3}{\draw[->] (0,\y-.34)--(0,\y-.66);}
+\end{tikzpicture}
+\end{center}
+\subsection{Separar las transformaciones}
+Un centelleador es un material que emite luz como respuesta a ciertas deposiciones de energía. Un fotón es un cuanto de radiación electromagnética. Un fotodetector convierte parte de la luz incidente en una respuesta eléctrica. La transducción es precisamente la transformación de una magnitud física en otra señal útil.
+
+Un neutrón no necesita producir luz directamente: puede transferir energía a un protón de retroceso, que interactúa con el material y puede provocar centelleo. Esta cadena depende del material y de la energía; no todas las interacciones son detectadas.
+Un PMT (fotomultiplicador) convierte luz en fotoelectrones y amplifica la señal mediante etapas de multiplicación. Un SiPM (fotomultiplicador de silicio) reúne microceldas de avalancha. Ambos tienen limitaciones, ruido y respuesta dependiente de sus condiciones de operación.
+\begin{caja}{peach}{El modelo de MiniNeutron}
+El código \texttt{analysis/detector\_response.py} usa $A_v=gE_{dep}$, con $g$ en V/MeV. Por ejemplo, $g=1$ V/MeV y $E_{dep}=0,7$ MeV producen una amplitud modelada de 0,7 V. No simula transporte óptico ni constituye una calibración de PMT o SiPM [5].
+\end{caja}
+\capitulo{Electricidad y señales}
+Para entender la señal que sale del detector, necesitamos tres ideas eléctricas. No intentaremos desarrollar toda la electrónica en este volumen.
+
+\textbf{Corriente.} Si una cantidad de carga $\Delta Q$ atraviesa una sección de conductor durante un intervalo $\Delta t$, la corriente media es $I=\Delta Q/\Delta t$. Un ampere equivale a un coulomb por segundo.
+
+\textbf{Voltaje.} La diferencia de potencial entre dos puntos representa el cambio de energía potencial eléctrica por unidad de carga. Un volt equivale a un joule por coulomb. No es lo mismo que la corriente.
+
+\textbf{Resistencia.} Una resistencia óhmica ideal relaciona voltaje y corriente mediante $V=IR$, donde $R$ se mide en ohms ($\Omega$). La potencia es la tasa de transferencia de energía; en este circuito se calcula con $P=VI$.
+\begin{caja}{sky}{Ejemplo: leer una señal eléctrica}
+Con 5 V y una resistencia de 1000 $\Omega$, $I=5/1000=0,005$ A = 5 mA. La potencia disipada es $P=VI=0,025$ W. Este es un circuito ideal de baja tensión; no es una instrucción para intervenir instalaciones eléctricas.
+\end{caja}
+\subsection{Leer una forma de onda}
+Una forma de onda muestra cómo varía una magnitud en el tiempo. El eje horizontal representa el tiempo y el vertical el voltaje. Un pulso es una variación localizada; una señal periódica repite un patrón. El período $T$ es el tiempo de una repetición y la frecuencia $f=1/T$ indica repeticiones por segundo. Una señal de 0,5 Hz tarda 2 s en repetir su ciclo.
+Una señal puede variar con el tiempo. Usaremos $v(t)=b+s(t)+n(t)$: línea base $b$, contribución de interés $s(t)$ y perturbación $n(t)$.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=1.5cm]
+\draw[->] (0,0)--(10,0) node[right]{t (ms)};\draw[->] (0,0)--(0,2.3) node[above]{V};\draw[dashed] (0,.5)--(9.5,.5) node[right]{b};\draw[thick,ink] plot[domain=0:9.5,samples=100] (\x,{.5+1.5*exp(-((\x-4.5)^2)/1.1)});\draw[<->] (4.5,.5)--(4.5,2) node[midway,right]{A};\node[left] at (0,.5){0,5};\node[left] at (0,2){2};
+\end{tikzpicture}
+\end{center}
+\begin{caja}{lav}{Desarmemos la señal}
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.8cm]
+\foreach \k/\lab in {0/base,1/pulso,2/perturbación,3/observación}{
+\begin{scope}[shift={(0,-1.65*\k)}]
+\draw[->] (0,0)--(9,0);\node[anchor=east,font=\small] at (0,.45){\lab};
+\draw[thick] plot[domain=0:8.8,samples=100] (\x,{(\k==0 || \k==3 ? .35:0)+(\k==1 || \k==3 ? .85*exp(-((\x-4)^2)/.7):0)+(\k==2 || \k==3 ? .08*sin(300*\x):0)});
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+La línea base es el nivel de referencia, el pulso es el cambio que queremos estudiar y la perturbación es una contribución adicional. La última curva suma las tres anteriores. Este esquema no representa una medición real.
+\end{caja}
+\textbf{Amplitud:} si el máximo es 2 V y la línea base 0,5 V, el pulso positivo tiene amplitud 1,5 V. En presencia de ruido, el máximo observado y la amplitud real del modelo pueden diferir.
+\begin{caja}{teal}{Arte sonoro}
+Un micrófono convierte variaciones de presión en una señal. La amplitud y la frecuencia también aparecen en síntesis musical. Escuchar una señal y observar su gráfica son formas complementarias de explorarla, no sustitutos de una medición calibrada.
+\end{caja}
+\capitulo{Muestreo y digitalización}
+Muestrear es observar una señal en instantes discretos. Si la frecuencia de muestreo es $f_s$, el intervalo entre muestras es $\Delta t=1/f_s$. A 50 Hz tenemos una muestra cada 0,02 s; durante 10 s, 500 muestras con índices 0 a 499.
+\subsection{De una observación a una lista de números}
+Si tomamos una fotografía cada segundo, no vemos qué ocurre entre fotografías. Muestrear una señal tiene una limitación similar: conservamos observaciones en instantes concretos. La frecuencia de la señal y la frecuencia de muestreo son magnitudes diferentes.
+
+Un bit es una unidad de representación digital con dos valores posibles, 0 y 1. Con dos bits podemos escribir 00, 01, 10 y 11, es decir, cuatro códigos. Añadir un bit duplica la cantidad de códigos.
+Un ADC convierte una entrada analógica en un código digital. Con $N$ bits existen $2^N$ códigos, de 0 a $2^N-1$ para un modelo sin signo.
+\begin{caja}{sky}{El ADC específico de nuestro simulador}
+MiniNeutron implementa un modelo por redondeo al código más cercano, con extremos incluidos:
+\[c=\operatorname{round}\left(\frac{v_{clip}}{V_{ref}}(2^N-1)\right),\qquad \hat v=\frac{cV_{ref}}{2^N-1}.\]
+Aquí $v_{clip}$ es el voltaje limitado al intervalo entre 0 y $V_{ref}$; si la entrada supera los extremos, el modelo la recorta. $c$ es el código entero y $\hat v$ es el voltaje reconstruido. \texttt{round} redondea al entero más cercano; Python resuelve los empates hacia el entero par.
+
+\textbf{Paso 1:} contar códigos. \textbf{Paso 2:} dividir el voltaje por la referencia para obtener una proporción. \textbf{Paso 3:} multiplicar por el código máximo y redondear. \textbf{Paso 4:} reconstruir el voltaje si necesitamos expresarlo en volts.
+Con 10 bits y 5 V, $2^{10}-1=1023$. Para 2,5 V, el código es 512 (redondeo de Python) y el voltaje reconstruido es aproximadamente 2,50244 V. El paso entre niveles de este modelo es $5/1023\approx4,888$ mV.
+\end{caja}
+\begin{caja}{sun}{No todos los ADC son este modelo}
+Otros modelos usan intervalos de ancho $V_{ref}/2^N$. Un ADC real incorpora errores, ruido, no linealidad y límites de entrada. No confundas resolución nominal con exactitud ni el simulador con una calibración física.
+\end{caja}
+Para una señal limitada en banda, el teorema de muestreo exige una frecuencia superior al doble de la frecuencia máxima para la reconstrucción ideal bajo sus supuestos. Si muestreamos demasiado lentamente, aparece aliasing: frecuencias distintas pueden producir muestras indistinguibles [4].
+\begin{caja}{rose}{Cuestionarnos}
+Digitalizar no significa que la realidad sea binaria. El código es una representación elegida para una tarea. ¿Qué queda fuera de nuestras mediciones? Esta pregunta une ingeniería y epistemología sin convertir una analogía en evidencia.
+\end{caja}
+\capitulo{Adquisición y reconstrucción de eventos}
+DAQ significa adquisición de datos. Una cadena típica incluye detector, acondicionamiento analógico, ADC, procesamiento, comunicación y almacenamiento. El análisis transforma los datos en resultados interpretables. En algunos sistemas se conservan todas las muestras; en otros se seleccionan eventos mediante un trigger.
+\subsection{¿Qué es un evento?}
+Un evento físico es una interacción o conjunto de interacciones que queremos estudiar. En el software, un evento reconstruido es una región de datos seleccionada mediante reglas. No son necesariamente equivalentes.
+
+Un trigger es una condición que decide cuándo comenzar a registrar o reconocer un evento. Un umbral es un valor de comparación. La histéresis utiliza condiciones diferentes para iniciar y finalizar el estado activo, lo que reduce cambios repetidos cerca de un único umbral.
+\begin{caja}{mint}{Trigger con histéresis}
+En el DAQ Bench v0.2 se abre un evento al alcanzar el umbral de 0,80 V y se cierra al bajar hasta 0,65 V. El segundo umbral evita que pequeñas oscilaciones alrededor del primero abran y cierren repetidamente el evento. Mientras está abierto se registra el máximo.
+\end{caja}
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=2cm]
+\draw[->] (0,0)--(10,0) node[right]{t};\draw[->] (0,0)--(0,1.65) node[above]{V};\draw[dashed] (0,.8)--(9,.8) node[right]{0,80};\draw[dotted,thick] (0,.65)--(9,.65) node[right]{0,65};\draw[thick] (0,.5)--(2,.5)--(3,.9)--(4,1.4)--(5,.76)--(6,.7)--(7,.55)--(9,.5);\draw[<->] (2.75,.2)--(6.33,.2) node[midway,above]{evento activo};
+\end{tikzpicture}
+\end{center}
+El diagrama idealiza la lógica; en datos discretos los tiempos corresponden a muestras que satisfacen las condiciones. Con 10 bits y 5 V, la variante por códigos abre en $c\ge164$ y cierra en $c\le132$ (ceil y floor de los umbrales escalados).
+\begin{caja}{sky}{Paso a paso: de volts a umbrales digitales}
+Para abrir el evento, $0,80\cdot1023/5=163,68$. La función \texttt{ceil} devuelve el entero inmediatamente superior o igual: 164. Para cerrar, $0,65\cdot1023/5=132,99$. La función \texttt{floor} devuelve el entero inmediatamente inferior o igual: 132. Así las comparaciones por códigos respetan los umbrales de voltaje reconstruido del modelo.
+\end{caja}
+Dos pulsos superpuestos pueden quedar agrupados en un único evento; uno demasiado pequeño puede no activar el trigger. Por eso el número de eventos reconstruidos no equivale necesariamente al número de interacciones físicas.
+\capitulo{MiniNeutron como caso de estudio}
+\subsection{¿Qué es Monte Carlo?}
+Una simulación es una representación computacional de un sistema mediante reglas y parámetros. Los métodos Monte Carlo utilizan muestreo aleatorio para explorar posibles resultados. Geant4 es una herramienta de simulación del transporte de partículas a través de materia. En MiniNeutron, el código describe una geometría, una fuente y procesos físicos, y registra los resultados de las interacciones simuladas.
+
+Un \textit{run} agrupa eventos de simulación; un \textit{event} contiene las partículas primarias y sus descendientes; un \textit{track} representa el seguimiento de una partícula, y un \textit{step} es un segmento de ese seguimiento. Un \textit{hit} es un registro de información de una interacción o paso en un detector según la implementación. No contamos todos estos objetos como si fueran equivalentes.
+
+CSV es un formato de datos tabulares de texto. Python permite automatizar cálculos y gráficos; ROOT es un entorno de análisis científico. Ninguna de estas herramientas vuelve verdadero un resultado por sí misma.
+\textbf{Historia.} El proyecto comenzó en 2026 con el ejemplo B1 de Geant4, siguió con transporte de neutrones en polietileno y exportación CSV, y se amplió hacia análisis Python/ROOT y adquisición simulada [5].
+\begin{caja}{peach}{Arquitectura documentada}
+Fuente de neutrones de 2 MeV $\to$ transporte Geant4 $\to$ registros de hits $\to$ resumen por evento $\to$ modelo de amplitud $\to$ waveform sintética $\to$ ADC $\to$ reconstrucción $\to$ comparación con verdad simulada.
+\end{caja}
+\textbf{Dos evidencias diferentes.} La corrida de referencia de 1000 neutrones registra 39904 steps y 37142 interacciones \texttt{hadElastic}. Son resultados de esa configuración Monte Carlo, no mediciones de un moderador real. En el banco de señales pulsadas se documentan 12 componentes sintéticas y 10 eventos reconstruidos: la diferencia no demuestra por sí sola una eficiencia de 10/12.
+\begin{caja}{lav}{Leer el código con intención}
+\texttt{daq/simulate\_adc.py}: genera seno, ruido y códigos.\par
+\texttt{daq/simulate\_pulses.py}: suma pulsos gaussianos sintéticos.\par
+\texttt{analysis/detector\_response.py}: aplica ganancia en V/MeV.\par
+\texttt{run\_pipeline.py}: encadena análisis, registra parámetros y hashes de entradas. Su semilla permite controlar la etapa sintética; no garantiza reproducir toda una corrida Geant4.
+\end{caja}
+\textbf{Qué falta:} calibración instrumental, detector físico de neutrones, validación experimental de la respuesta y caracterización de incertidumbres. Una FPGA podría implementar parte del procesamiento, pero este volumen no afirma que MiniNeutron ya lo haga.
+\capitulo{Laboratorio: nuestra primera adquisición}
+El archivo \texttt{laboratorio.html} reúne cuatro exploraciones en una misma página: colisiones, anatomía de una señal, adquisición y reconstrucción de eventos. Cada etapa comienza con una pregunta, propone cambios de parámetros y ofrece una explicación para comprobar nuestro razonamiento. Son modelos independientes, no una cadena física integrada.
+
+Puedes abrir el HTML localmente en un navegador con JavaScript habilitado, sin instalar programas ni conectarte a internet. El enlace público mediante GitHub Pages se incorporará cuando esté desplegado y verificado. Si no puedes usar JavaScript, los ejemplos de la guía permiten realizar los cálculos a mano. En la tercera etapa usamos una señal senoidal sintética de 0,5 Hz, línea base de 2,5 V y amplitud de 1 V; la perturbación opcional es determinista, no ruido gaussiano aleatorio. El ADC utiliza el modelo por extremos de MiniNeutron.
+\begin{caja}{mint}{Predecir, experimentar, explicar}
+En la tercera etapa del laboratorio:\par
+1. Mantén 10 bits y 50 Hz. Observa los códigos y el voltaje reconstruido.\par
+2. Reduce a 3 bits: ¿qué cambia en los niveles?\par
+3. Conserva 10 bits y reduce la frecuencia de muestreo: ¿qué cambia en el tiempo?\par
+4. Aumenta la perturbación. ¿La resolución por sí sola elimina ese efecto?\par
+5. Descarga el CSV y compara los valores con las fórmulas de la sección 6.
+\end{caja}
+\textbf{Resultados esperados.} Menos bits aumentan la separación de niveles. Menor frecuencia deja menos observaciones por segundo. La perturbación altera las muestras incluso cuando el ADC tiene muchos bits. Los resultados corresponden al modelo, no a hardware.
+\begin{caja}{teal}{Exploración opcional: desde el repositorio}
+Desde la raíz de MiniNeutron, con Python instalado y un directorio de salida existente:\par
+\texttt{python daq/simulate\_adc.py --output prueba.csv}\par
+El script original no fija una semilla, por lo que los valores de ruido cambian entre ejecuciones. Para estudiar reproducibilidad, elige una semilla explícita en una copia del código, registra la configuración y conserva los datos obtenidos.
+\end{caja}
+\capitulo{Pausa de comprensión y soluciones}
+\kaocurious\quad Intenta responder antes de mirar las soluciones.
+\begin{enumerate}
+\item ¿Qué diferencia existe entre un dato y una interpretación?
+\item Convierte 80 ns a segundos y 3 MeV a eV.
+\item ¿Por qué puede detectarse indirectamente un neutrón?
+\item Un pulso tiene máximo de 1,8 V y baseline de 0,4 V. Calcula su amplitud observada.
+\item Para 500 Hz y 10 s, calcula intervalo y número de muestras.
+\item Con el ADC del simulador, 8 bits y 5 V, calcula el código de 1 V.
+\item ¿Por qué 12 pulsos generados no garantizan 12 eventos reconstruidos?
+\item ¿Qué necesitarías para afirmar que un modelo de respuesta representa un detector real?
+\end{enumerate}
+\begin{caja}{sky}{Soluciones comentadas}
+1. El dato registra una observación; la interpretación le atribuye significado mediante contexto y modelos.\par
+2. $80\times10^{-9}=8\times10^{-8}$ s; $3\times10^6$ eV.\par
+3. Sus interacciones nucleares pueden producir partículas cargadas o radiación detectable.\par
+4. $1,8-0,4=1,4$ V.\par
+5. $1/500=0,002$ s; $500\times10=5000$ muestras.\par
+6. $2^8-1=255$; $\operatorname{round}(1/5\times255)=51$.\par
+7. Pueden superponerse o no superar el umbral.\par
+8. Mediciones controladas, calibración, incertidumbres y comparación cuantitativa con predicciones, entre otras condiciones.
+\end{caja}
+\capitulo{Lo que aprendimos y nuevas preguntas}
+Podemos explicar la cadena que conecta interacción, detección, señal, digitalización, reconstrucción e interpretación. Podemos identificar qué parte es un modelo y qué evidencia necesitaríamos para comprobarlo.
+
+Si llegaste hasta aquí, espero que hayamos podido acercarnos un poquito a cómo se construye una medición. Podemos terminar este volumen aquí o continuar preguntándonos por el ruido, las coincidencias, la electrónica y las FPGA. No hace falta saberlo todo para comenzar a aprender algo. Gracias por aprender conmigo :3
+
+\subsection*{Referencias y caminos para continuar}
+\begingroup\small\setstretch{1.15}\setlength{\parskip}{4pt}
+[1] BIPM, Sistema Internacional de Unidades. \url{https://www.bipm.org/en/measurement-units/}
+
+[2] CERN, How a detector works. \url{https://home.web.cern.ch/science/experiments/how-detector-works}
+
+[3] Geant4, Book for Application Developers, Tracking. \url{https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/TrackingAndPhysics/tracking.html}
+
+[4] Analog Devices, MT-002, What the Nyquist Criterion Means. \url{https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf}
+
+[5] MiniNeutron, README, bitácora, DAQ README y código fuente, rama principal consultada el 13/12/2026. \url{https://github.com/nikucode/MiniNeutron}
+\endgroup
+\end{document}

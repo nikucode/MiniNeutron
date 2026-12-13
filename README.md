@@ -10,6 +10,15 @@ Con el tiempo se fue ampliando hacia una plataforma de aprendizaje que conecta d
 
 Actualmente MiniNeutron combina simulaciones en Geant4, análisis con Python y ROOT, y un primer banco DAQ simulado para comenzar a estudiar adquisición de señales antes de incorporar hardware físico.
 
+## Cuadernos de aprendizaje
+
+La sección [`docs/learning`](docs/learning/README.md) reúne materiales para
+estudiar desde los fundamentos y compartir lo aprendido. El Volumen I,
+**«Del fenómeno físico al dato»**, incluye un [cuaderno PDF](docs/learning/volumen-01/main.pdf)
+y un [laboratorio HTML autocontenido](docs/learning/volumen-01/laboratorio.html)
+sobre transferencia de energía, señales, muestreo, ADC y trigger. Sus ejercicios
+son modelos educativos y sintéticos, no mediciones de un detector real.
+
 ## Estado actual
 
 Actualmente están implementadas dos ramas principales y una integración

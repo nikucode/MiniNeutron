@@ -1,0 +1,37 @@
+\ProvidesPackage{nikucode}[2026/12/13 Cuadernos]
+\RequirePackage{fontspec}
+\RequirePackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\RequirePackage[a4paper,margin=22mm]{geometry}
+\setlength{\emergencystretch}{3em}
+\RequirePackage{amsmath,amssymb,xurl,xcolor,tikz,tcolorbox,setspace,hyperref,fancyhdr}
+\tcbuselibrary{breakable,skins}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\definecolor{ink}{HTML}{282532}
+\definecolor{lav}{HTML}{E8DEF5}
+\definecolor{sky}{HTML}{DCEAF8}
+\definecolor{mint}{HTML}{DAF0E3}
+\definecolor{sun}{HTML}{FBEAC7}
+\definecolor{rose}{HTML}{F5DCE8}
+\definecolor{teal}{HTML}{D9EEEF}
+\definecolor{peach}{HTML}{F5E1D3}
+\color{ink}
+\setstretch{1.45}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt plus 2pt minus 1pt}
+\raggedbottom
+\RequirePackage{titlesec,enumitem,tocloft}
+\titlespacing*{\section}{0pt}{24pt plus 3pt}{13pt}
+\titlespacing*{\subsection}{0pt}{18pt}{10pt}
+\setlist{itemsep=5pt,topsep=8pt,parsep=3pt}
+\setlength{\cftbeforesecskip}{4pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{12pt}\setlength{\belowdisplayskip}{12pt}}
+\newtcolorbox{caja}[2]{enhanced,breakable,colback=#1,colframe=#1!40!ink,coltitle=ink,colbacktitle=#1,fonttitle=\bfseries\sffamily,title={#2},arc=3mm,boxrule=.5pt,left=11pt,right=11pt,top=10pt,bottom=10pt,toptitle=5pt,bottomtitle=5pt,before skip=13pt,after skip=13pt}
+\newcommand{\kaohappy}{\texttt{\detokenize{(^_^)/}}}
+\newcommand{\kaocurious}{\texttt{\detokenize{(o.o)?}}}
+\newcommand{\kaojo}{\texttt{\detokenize{(>_<)}}}
+\newcommand{\kaopa}{\texttt{\detokenize{(-_-)}}}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=blue!55!black,pdftitle={Del fenómeno físico al dato},pdfauthor={Alex Díaz}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily nikucode / MiniNeutron}\fancyhead[R]{\small\sffamily volumen I}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\newcommand{\capitulo}[1]{\section{#1}}

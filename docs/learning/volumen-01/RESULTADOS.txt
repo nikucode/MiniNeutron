@@ -1,0 +1,52 @@
+PASS 4 etapas
+PASS colisión 1
+PASS colisión 12
+PASS colisión 56
+PASS H proporción fija 0.5
+PASS H barra absoluta 0.5
+PASS H restante cero 0.5
+PASS H proporción fija 1
+PASS H barra absoluta 1
+PASS H restante cero 1
+PASS H proporción fija 1.6
+PASS H barra absoluta 1.6
+PASS H restante cero 1.6
+PASS H proporción fija 3
+PASS H barra absoluta 3
+PASS H restante cero 3
+PASS H proporción fija 4.4
+PASS H barra absoluta 4.4
+PASS H restante cero 4.4
+PASS H proporción fija 5
+PASS H barra absoluta 5
+PASS H restante cero 5
+PASS energía escala
+PASS baseline
+PASS bits 3
+PASS bits 4
+PASS bits 8
+PASS bits 10
+PASS bits 12
+PASS rate 0.8
+PASS rate 1
+PASS rate 2
+PASS rate 5
+PASS rate 50
+PASS alias
+PASS alias disabled
+PASS reset adc
+PASS CSV 500 rows
+PASS CSV equivalencia Python round
+PASS CSV error <= media separación
+PASS trigger 0
+PASS trigger 0.3
+PASS trigger 0.6
+PASS reset trigger
+PASS reflow 320
+PASS reflow 390
+PASS reflow 768
+PASS reflow 1280
+PASS skip link
+PASS keyboard slider
+PASS keyboard reset
+PASS no JS exceptions
