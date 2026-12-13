@@ -8,8 +8,9 @@
 
 ## Procedencia e integridad
 
-Los seis materiales definitivos se copiaron sin modificar su contenido. Sus
-SHA-256 coinciden con los archivos de entrega:
+Durante la integración inicial, los seis materiales definitivos se copiaron sin
+modificar su contenido. Estos SHA-256 registran aquel estado de entrega, anterior
+a la incorporación de los enlaces públicos:
 
 - `main.tex`: `e07d984ce15fe15d6ad879df824606fbba32635daad073e3204917daf2f4cff0`
 - `nikucode.sty`: `e17c5ffa2b057a6a7e9e3d13acb5962019546773bfe072cec570b1e0efb8645f`
@@ -56,18 +57,23 @@ Chromium instalado también quedó bloqueado por las restricciones de sockets de
 sandbox. Por ello no se reproducen aquí la interacción real, descargas, teclado,
 reflow ni ausencia de excepciones JavaScript.
 
-La recompilación con LuaLaTeX quedó **BLOCKED** por componentes tipográficos
-ausentes (`luaotfload`/métricas Latin Modern). No se instalaron paquetes ni se
-reemplazó el PDF entregado.
+Para cerrar la primera edición se incorporaron los enlaces públicos y se compiló
+dos veces con LuaLaTeX después de disponer de `texlive-luatex` y
+`texlive-fontsrecommended`. El PDF resultante conserva 16 páginas A4, tiene
+texto extraíble y contiene enlaces funcionales a la página educativa, el PDF,
+el laboratorio y el repositorio. `qpdf --check` no encontró errores de sintaxis
+ni de codificación de streams. La revisión visual abarcó las 16 páginas.
 
 ## Limitaciones pendientes
 
 - Ejecutar las 52 comprobaciones en un entorno con Playwright y Chromium.
-- Recompilar dos veces con una instalación completa de LuaLaTeX y comparar el
-  PDF resultante.
 - Una revisión estática no equivale a una auditoría completa con tecnologías de
   asistencia ni a pruebas en navegadores y dispositivos diversos.
-- La URL pública y su incorporación al cuaderno quedan pendientes de publicar y
-  verificar GitHub Pages.
+- La página educativa, el laboratorio y el PDF fueron publicados mediante
+  GitHub Pages y comprobados personalmente en navegador por el autor. Los
+  enlaces definitivos quedaron incorporados en `main.tex` y en el PDF compilado.
+- Latin Modern Mono no proporciona la forma negrita solicitada; LuaLaTeX usa una
+  sustitución tipográfica. No se observaron pérdidas de texto ni problemas de
+  composición asociados durante la revisión visual.
 - El repositorio no define todavía una licencia clara para reutilizar estos
   materiales; la decisión corresponde al autor.
