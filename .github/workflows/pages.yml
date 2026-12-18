@@ -37,6 +37,7 @@ jobs:
         run: |
           lualatex -interaction=nonstopmode -halt-on-error main.tex
           lualatex -interaction=nonstopmode -halt-on-error main.tex
+          lualatex -interaction=nonstopmode -halt-on-error main.tex
           qpdf --check main.pdf
 
       - name: Prepare educational site only
